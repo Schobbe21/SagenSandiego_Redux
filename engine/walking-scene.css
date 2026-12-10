@@ -1,0 +1,145 @@
+.walking-scene {
+ position: absolute;
+ inset: 0;
+}
+.walking-scene canvas {
+ display: block;
+ width: 100%;
+ height: 100%;
+ cursor: crosshair;
+ touch-action: manipulation;
+}
+.walking-scene canvas:focus-visible {
+ outline: 2px solid #ffd468;
+ outline-offset: -3px;
+}
+.hot[hidden] { display: none; }
+
+.hot.scene-object .tag {
+ display: block;
+ bottom: auto;
+ top: 0;
+ left: 0;
+ font-size: clamp(.62rem, 1.6vw, .83rem);
+ background: #21194ce8;
+ color: #ffebac;
+ border: 1px solid #b79151;
+ max-width: 100%;
+ white-space: normal;
+}
+.bottle-shelf {
+ position: relative;
+ margin-bottom: 1.75rem;
+}
+.bottle-shelf img {
+ display: block;
+ width: 100%;
+}
+.bottle-shelf .hot .tag {
+ display: block;
+ top: 100%;
+ bottom: auto;
+ left: 50%;
+ transform: translateX(-50%);
+ font-size: clamp(.65rem, 1.7vw, .9rem);
+}
+
+.npc-frame {
+ position: absolute;
+ inset: 0;
+ overflow: hidden;
+ pointer-events: none;
+}
+.npc-sprite {
+ pointer-events: none;
+ image-rendering: pixelated;
+ --npc-x: 0%;
+ animation: npc-idle var(--npc-tempo) ease-in-out var(--npc-delay) infinite;
+}
+.npc-sheet {
+ position: absolute;
+ height: 100%;
+ width: auto;
+ max-width: none;
+ left: 50%;
+ top: 0;
+ --npc-x: -25%;
+ transform-origin: 25% 97%;
+ clip-path: inset(0 50% 0 0);
+}
+.npc-single {
+ width: 100%;
+ height: 100%;
+ object-fit: contain;
+ object-position: center bottom;
+ transform-origin: center 97%;
+}
+.npc-sprite[data-idle="seated"] {
+ --npc-tempo: 7s;
+ --npc-delay: -2s;
+ --npc-lean: -.75deg;
+ --npc-breath: 1.025;
+}
+.npc-sprite[data-idle="sway"] {
+ --npc-tempo: 5.8s;
+ --npc-delay: -1.2s;
+ --npc-lean: 1.1deg;
+ --npc-breath: 1.025;
+}
+.npc-sprite[data-idle="still"] {
+ --npc-tempo: 8.8s;
+ --npc-delay: -3s;
+ --npc-lean: -.35deg;
+ --npc-breath: 1.016;
+}
+.npc-sprite[data-idle="shift"] {
+ --npc-tempo: 6.6s;
+ --npc-delay: -3.5s;
+ --npc-lean: -1.25deg;
+ --npc-breath: 1.027;
+}
+@keyframes npc-idle {
+ 0%,48%,100% { transform: translateX(var(--npc-x)); }
+ 26% { transform: translateX(var(--npc-x)) rotate(var(--npc-lean)) scaleY(var(--npc-breath)); }
+ 76% { transform: translateX(var(--npc-x)) scaleY(1.012); }
+}
+@media (prefers-reduced-motion:reduce) {
+ .npc-sprite {
+  animation: none;
+  transform: translateX(var(--npc-x));
+ }
+}
+
+.npc-idle-atlas {
+ position: absolute;
+ inset: 0 auto 0 50%;
+ aspect-ratio: 1;
+ transform: translateX(-50%);
+ background-repeat: no-repeat;
+ background-position: 0 0;
+ image-rendering: pixelated;
+}
+.idle-portrait {
+ position: relative;
+ overflow: hidden;
+}
+.idle-portrait img {
+ width: 100%;
+ height: 100%;
+ object-fit: contain;
+}
+.idle-portrait:empty { display: none; }
+.mama-voice {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: .6rem;
+}
+.mama-voice .idle-portrait {
+ width: clamp(66px, 13vw, 104px);
+ margin: 0;
+}
+.mama-voice audio { flex: 1 1 180px; }
+@media (prefers-reduced-motion:reduce) {
+ .npc-idle-atlas { background-position: 0 0 !important; }
+}
