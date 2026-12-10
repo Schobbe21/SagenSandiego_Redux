@@ -1,0 +1,32 @@
+Sagen Sandiego Redux · Nuckel
+
+Entpacke die ZIP vollständig in einen neuen Ordner und öffne darin index.html.
+
+Klicke eine Person direkt an, um mit ihr zu sprechen. Objekte kannst du direkt
+anschauen. Ein Klick auf Boden oder Tresen bewegt das Paar.
+
+Handy öffnet das Nuckel-Menü mit Karte, Akte, Kontakten, Hörarchiv, Dossier,
+Märchenonkel, Sagen, Spielstand und Hilfe. Tippe auf ein Symbol, um die
+App zu öffnen. Über „Zurück“ gelangst du wieder zum Menü.
+
+Im Hörarchiv kannst du gehörte Aussagen wiederholen und Notizen schreiben.
+Vollständige Protokolle werden nach Abschluss des Schauplatzes freigeschaltet.
+Nach der ersten Begegnung in der Aloha-Bar steht Richard unter Kontakte.
+
+Creator
+Öffne creator.html. Der Hamburger Hafen ist als Beispiel vorgeladen.
+Links zeichnest du Laufbereich und Startpunkte, rechts bearbeitest du
+Klickziele. „Probespielen“ startet die Szene im echten Spiel.
+Szenendateien lassen sich als JSON exportieren und wieder importieren.
+
+Eigener Fall
+Klicke auf „+ Eigene Szene“, gib dem Fall einen Titel und lade eine
+Kulisse. Lege Klickziele mit Text, Gespräch, Ortswechsel oder Abschluss
+an. Zu Gesprächen kannst du eine Aufnahme und ihr Hörprotokoll hinzufügen.
+Die Figuren und Gegenstände kannst du als Bild laden.
+
+„Fall sichern“ lädt die bearbeitbare JSON-Datei herunter. Über „Fall öffnen“
+kannst du sie weiterbearbeiten. „Spiel als HTML exportieren“ speichert eine
+eigenständige Datei. Sie lässt sich auch außerhalb dieses Ordners offline
+im Browser öffnen. Aufzeichnungen und Notizen eines eigenen Falls stehen
+während der laufenden Partie zur Verfügung.

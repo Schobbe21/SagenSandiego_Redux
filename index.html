@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sagen Sandiego Redux · Die Goldene Zunge</title>
+<link rel="stylesheet" href="spiel.css">
+<link rel="stylesheet" href="engine/walking-scene.css">
+<link rel="stylesheet" href="engine/pixel-phone.css">
+<main>
+<header>SAGENAKTE <span>FALL 01</span></header>
+<section id="scene" aria-label="Spielszene"></section>
+<div id="command-bar" hidden>
+<p id="scene-action" role="status"></p>
+<button id="phone-button" type="button" aria-haspopup="dialog">Handy</button>
+</div>
+<nav id="tools" aria-label="Ermittlung"></nav>
+<p id="status" role="status"></p>
+</main>
+<dialog id="window" aria-labelledby="heading">
+<h2 id="heading"></h2>
+<div id="body"></div>
+<form method="dialog"><button>Schließen</button></form>
+</dialog>
+<script src="lesebuch.js"></script>
+<script src="hoerprotokolle.js"></script>
+<script src="engine/navigation.js"></script>
+<script src="engine/walking-scene.js"></script>
+<script src="engine/scene-hotspots.js"></script>
+<script src="scenes/walking-scenes.js"></script>
+<script src="scenes/action-catalog.js"></script>
+<script src="engine/scene-validation.js"></script>
+<script src="engine/pixel-phone.js"></script>
+<script src="engine/npc-idle.js"></script>
+<script src="scenes/character-idles.js"></script>
+<script src="spiel.js"></script>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sagen Sandiego Redux · Creator</title>
+<link rel="stylesheet" href="creator/style.css">
+</head>
+<body>
+<header><h1>Redux Creator</h1><div class="document-actions">
+ <label class="file-button">Szene importieren<input type="file" id="import" accept=".json,application/json"></label>
+ <label class="file-button">Fall öffnen<input type="file" id="case-import" accept=".json,application/json"></label>
+ <button id="export">Szene exportieren</button><button id="case-save" hidden>Fall sichern</button>
+ <button id="case-export" hidden>Spiel als HTML exportieren</button><button id="play" class="primary">Probespielen</button>
+</div></header>
+<main id="editor">
+ <aside>
+ <label for="scene-select">Schauplatz</label><select id="scene-select"></select>
+ <button id="case-add">+ Eigene Szene</button>
+ <section id="case-settings" hidden>
+  <label for="case-title">Titel des eigenen Falls</label><input id="case-title" value="Mein Redux-Fall">
+  <label for="case-start">Startszene</label><select id="case-start"></select>
+ </section>
+ <label for="scene-label">Name</label><input id="scene-label">
+ <label class="file-button background">Kulisse laden<input type="file" id="background" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+ <h2>Szene zeichnen</h2>
+ <div id="modes">
+  <button data-mode="floor">Laufbereich</button><button data-mode="entrance">Startpunkt</button><button data-mode="arrival">Ankunft</button>
+  <button data-mode="rect">Klickfläche</button><button data-mode="approach">Haltepunkt</button>
+ </div>
+ <div class="floor-tools"><button id="clear-floor">Laufbereich leeren</button><button id="undo-floor">Eckpunkt zurück</button></div>
+ <p id="instruction" role="status"></p>
+ </aside>
+ <section class="stage" aria-label="Szenenbild">
+  <div class="stage-view"><canvas id="stage" width="800" height="450" aria-label="Kulisse mit eingezeichneten Klickflächen"></canvas></div>
+  <p id="status" aria-live="polite"></p>
+ </section>
+ <aside>
+ <h2>Klickziele</h2><div id="targets"></div><button id="add-target">+ Klickziel</button>
+ <fieldset id="target-fields">
+  <legend>Klickziel bearbeiten</legend>
+  <label for="target-label">Name</label><input id="target-label">
+  <label for="target-feedback">Aktionstext im Spiel</label><input id="target-feedback">
+  <div id="redux-actions">
+   <label for="target-asset">Figur oder Gegenstand</label><select id="target-asset"></select>
+   <label for="target-action">Aktion</label><select id="target-action"></select>
+  </div>
+  <div id="case-actions" hidden>
+   <label class="file-button">Figur oder Gegenstand laden<input type="file" id="case-asset" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+   <button id="case-asset-remove" type="button">Grafik entfernen</button>
+   <label for="case-action">Aktion</label><select id="case-action">
+    <option value="text">Text anzeigen</option><option value="dialog">Gespräch mit Aufnahme</option>
+    <option value="travel">Zu anderer Szene gehen</option><option value="finish">Fall abschließen</option>
+   </select>
+   <div id="case-dialog-fields">
+    <label for="case-action-title">Überschrift</label><input id="case-action-title">
+    <label for="case-text">Anzeigetext</label><textarea id="case-text" rows="3"></textarea>
+   </div>
+   <div id="case-hearing-fields" hidden>
+    <label class="file-button">Aufnahme laden<input type="file" id="case-audio" accept="audio/*,.mp3,.wav,.ogg,.m4a"></label>
+    <output id="case-audio-status"></output>
+    <label for="case-transcript">Hörprotokoll</label><textarea id="case-transcript" rows="4"></textarea>
+   </div>
+   <div id="case-travel-fields" hidden>
+    <label for="case-destination">Reiseziel</label><select id="case-destination"></select>
+   </div>
+  </div>
+  <label class="check"><input type="checkbox" id="target-caption"> Name im Spiel anzeigen</label>
+  <output id="coordinates"></output>
+  <button id="delete-target" class="quiet">Klickziel entfernen</button>
+ </fieldset>
+ </aside>
+</main>
+<dialog id="preview"><div class="preview-head"><h2>Spielvorschau</h2><button id="close-preview">Zurück zum Editor</button></div><iframe id="game-preview" title="Spielvorschau"></iframe></dialog>
+<script src="engine/navigation.js"></script>
+<script src="engine/walking-scene.js"></script>
+<script src="engine/scene-hotspots.js"></script>
+<script src="scenes/walking-scenes.js"></script>
+<script src="scenes/action-catalog.js"></script>
+<script src="engine/scene-validation.js"></script>
+<script src="creator/case-actors.js"></script>
+<script src="creator/case-player.js"></script>
+<script src="creator/editor.js"></script>
+</body>
+</html>
